@@ -60,3 +60,21 @@ planning/
 |---|---|---|
 | Empowr Heroes | `../empowr-heroes-nextjs/` | Donation platform — linked from Get Involved |
 | LegalHub | `Pecuvate/PecuvateHub/LegalHub/` | Hosts privacy and cookie policies |
+
+## Cross-Workspace Flows
+- Content → build: read `planning/architecture/` for the target page → implement in `src/app/`
+- Deploy: verify `src/` build → ops/ for Netlify deploy and Route 53 DNS cutover
+
+## File Placement
+- External URLs → `src/lib/links.ts`
+- Shared TypeScript types → `src/lib/types.ts`
+- Reusable components → `src/components/`
+- Page files → `src/app/[route]/page.tsx`
+- News posts → `src/content/news/`
+- Architectural decisions → `planning/decisions/`
+
+## Deployment
+- Platform: Netlify
+- Domain: empowrcic.org
+- Branch: main
+- Base directory: src/

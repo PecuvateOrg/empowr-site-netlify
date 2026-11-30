@@ -1,36 +1,13 @@
 # Empowr Main Site
 
-> **This repository is PUBLIC** (`PecuvateOrg/empowr-site-netlify`).
->
-> **Devlog and memory location:** `../workspace-docs/empowr-site-netlify/`
->
-> `DEVLOG.md` and `memory.md` are not kept in this repo — write session entries to the path
-> above instead. See `NON-NEGOTIABLES.md` for what must never be committed here.
+Routing only. Find the task, then read its "Read first" files in order.
 
-Read `NON-NEGOTIABLES.md` before doing anything.
-
-## Routing
 | Task | Go to | Read | Skills |
 |---|---|---|---|
+| **Before any work here** | `.` | `NON-NEGOTIABLES.md` | — |
+| Write a DEVLOG or memory entry (this repo is public) | `../workspace-docs/empowr-site-netlify/` | its `DEVLOG.md` / `memory.md` | — |
 | **Design: look, colours, components** | `design-system/` | `design-system/MASTER.md` (then the Empowr brand kit it names) | — |
 | Copy, page blueprints, narrative, programme descriptions | planning/ | planning/CONTEXT.md | — |
 | UI, components, pages, routing, styling, news | src/ | src/CONTEXT.md | — |
 | Deploy, env vars, Netlify config, domain cutover | ops/ | ops/CONTEXT.md | /netlify-deploy |
-
-## Cross-Workspace Flows
-- Content → build: read `planning/architecture/` for the target page → implement in `src/app/`
-- Deploy: verify `src/` build → ops/ for Netlify deploy and Route 53 DNS cutover
-
-## File Placement
-- External URLs → `src/lib/links.ts`
-- Shared TypeScript types → `src/lib/types.ts`
-- Reusable components → `src/components/`
-- Page files → `src/app/[route]/page.tsx`
-- News posts → `src/content/news/`
-- Architectural decisions → `planning/decisions/`
-
-## Deployment
-- Platform: Netlify
-- Domain: empowrcic.org
-- Branch: main
-- Base directory: src/
+| Deploy, domain, cross-repo flows, file placement | `.` | `CONTEXT.md` | — |

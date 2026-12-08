@@ -5,14 +5,17 @@ import ReviewsCarousel from "@/components/ReviewsCarousel";
 const OFFER_CARDS = [
   {
     label: "Sessions for Children",
+    price: "From £10 a session",
     body: "Using fun games and engaging drills, our roller skating sessions help children build confidence, develop new skills, stay active, and make friends in a safe, supportive, and encouraging environment.",
   },
   {
     label: "Sessions for Adults",
+    price: "From £10 a session",
     body: "Whether you're a complete beginner or looking to refine your skills, our adult sessions use structured coaching, drills, and practical exercises to help you build confidence, improve your skating, and become part of a supportive community.",
   },
   {
     label: "Sessions for All Ages",
+    price: "From £12.50 a session",
     body: "Bringing generations together through roller skating, our all-ages sessions combine fun activities, games, and skill-building exercises to create an inclusive environment where everyone can learn, connect, and enjoy skating together.",
   },
 ];
@@ -118,6 +121,7 @@ export default function Home() {
               >
                 <h3 className="text-lg font-bold text-black mb-3">{card.label}</h3>
                 <p className="text-mid text-sm leading-relaxed flex-1">{card.body}</p>
+                <p className="text-black text-sm font-semibold mt-4">{card.price}</p>
               </div>
             ))}
           </div>

@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
+  // "./" resolves to each page's own URL on the www host (ARS R4).
+  alternates: { canonical: "./" },
   openGraph: {
     title: "Empowr CIC",
     description:

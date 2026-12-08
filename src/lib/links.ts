@@ -14,7 +14,6 @@ export const LINKS = {
   opportunitiesEmail: "opportunities@empowrcic.org",
   socialInstagram: "https://www.instagram.com/empowr.cic",
   socialFacebook: "https://www.facebook.com/empowr.cic",
-  socialYoutube: "https://www.youtube.com/@empowr.cic",
   socialLinkedIn: "https://www.linkedin.com/company/empowr-cic",
   socialWhatsApp: "https://chat.whatsapp.com/BuKlBkfDxHs2jdPyRzXwza",
   privacyPolicy: "/legal/privacy-policy",

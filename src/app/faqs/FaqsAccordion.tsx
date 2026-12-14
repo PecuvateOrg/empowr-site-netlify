@@ -1,8 +1,5 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 import { LINKS } from "@/lib/links";
 
 const linkClass =
@@ -11,7 +8,7 @@ const linkClass =
 type Faq = { question: string; answer: ReactNode };
 type FaqSection = { title: string; items: Faq[] };
 
-const FAQ_SECTIONS: FaqSection[] = [
+export const FAQ_SECTIONS: FaqSection[] = [
   {
     title: "About Empowr",
     items: [
@@ -454,6 +451,23 @@ const FAQ_SECTIONS: FaqSection[] = [
   },
 ];
 
+/** Plain text of an answer, for the FAQPage JSON-LD. Block elements are joined with a space. */
+export function faqText(node: ReactNode): string {
+  const walk = (n: ReactNode): string => {
+    if (n == null || typeof n === "boolean") return "";
+    if (typeof n === "string" || typeof n === "number") return String(n);
+    if (Array.isArray(n)) return n.map(walk).join("");
+    if (isValidElement<{ children?: ReactNode }>(n)) {
+      const inner = walk(n.props.children);
+      return n.type === "p" || n.type === "li" ? ` ${inner} ` : inner;
+    }
+    return "";
+  };
+  return walk(node).replace(/\s+/g, " ").trim();
+}
+
+// Native <details>: the answer is in the served HTML even while closed, so
+// search engines and AI fetchers can read it (ARS Q1). No client JS needed.
 function FaqItem({
   question,
   answer,
@@ -461,18 +475,12 @@ function FaqItem({
   question: string;
   answer: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-
   return (
-    <div className="border-b border-border last:border-b-0">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-4 py-5 text-left"
-        aria-expanded={open}
-      >
+    <details className="group border-b border-border last:border-b-0">
+      <summary className="w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden">
         <span className="text-base font-semibold text-black">{question}</span>
         <span
-          className={`shrink-0 w-6 h-6 flex items-center justify-center rounded-full border border-border text-blue transition-transform duration-200 ${open ? "rotate-45" : ""}`}
+          className="shrink-0 w-6 h-6 flex items-center justify-center rounded-full border border-border text-blue transition-transform duration-200 group-open:rotate-45"
           aria-hidden="true"
         >
           <svg
@@ -486,11 +494,9 @@ function FaqItem({
             <line x1="2" y1="8" x2="14" y2="8" />
           </svg>
         </span>
-      </button>
-      {open && (
-        <div className="pb-5 text-mid leading-relaxed text-base">{answer}</div>
-      )}
-    </div>
+      </summary>
+      <div className="pb-5 text-mid leading-relaxed text-base">{answer}</div>
+    </details>
   );
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import FaqsAccordion from "./FaqsAccordion";
+import FaqsAccordion, { FAQ_SECTIONS, faqText } from "./FaqsAccordion";
 
 export const metadata: Metadata = {
   title: "FAQs | Empowr CIC",
@@ -7,9 +7,25 @@ export const metadata: Metadata = {
     "Answers to common questions about Empowr CIC, our programmes, and how we work.",
 };
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_SECTIONS.flatMap((section) =>
+    section.items.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faqText(faq.answer) },
+    })),
+  ),
+};
+
 export default function FaqsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {/* Page Header */}
       <section className="bg-blue text-white">
         <div className="max-w-6xl mx-auto px-6 py-12 md:py-20 lg:py-28">
